@@ -1,34 +1,33 @@
-# Kurt Cannon QA Portfolio
+# Kurt Cannon professional website
 
-A standalone static QA portfolio for Kurt Cannon. It lives in the separate public repository [kurtcannon4/qa-portfolio](https://github.com/kurtcannon4/qa-portfolio), leaving all other GitHub projects untouched.
+Static GitHub Pages site for Kurt Cannon. The intended custom domain is https://kurtcannon.com. The independent Kurtesy Games website and its repository are separate.
 
-## Live site
+## Pages
 
-[View the QA portfolio](https://kurtesygames.com/qa-portfolio/)
+- `/`. professional introduction and navigation
+- `/portfolio/`. QA experience, case studies, professional development and resume
+- `/portfolio/resume.html`. web resume
+- `/services/`. proposed service categories and deliverables, with pricing awaiting approval
+- `/book/`. appointment information, with online booking inactive
+- `/contact/`. professional links for inquiries
 
-GitHub Pages deploys from the `main` branch root. The site has no build step, runtime package, or paid dependency. Relative links support the GitHub Pages project path.
+Old resume and case study URLs redirect to their new locations. The site uses relative links so it can also be previewed under a local or GitHub Pages project path. Canonical URLs and the sitemap use the intended custom domain.
 
-## Project contents
+## Preview and checks
 
-- `index.html`: portfolio landing page and professional experience summary.
-- `resume.html`: web-friendly resume based on the November 2026 resume.
-- `projects/`: proposed Penguzzle and HushDraw test scopes. These do not claim tests were executed or defects were found.
-- `tests/`: offline smoke checker and manual verification plan.
+Run `python3 -m http.server 8000` from this directory, then open http://localhost:8000. Run `python3 tests/smoke_check.py` for static checks.
 
-The professional example is an anonymized summary of work described in Kurt's resume. The public site omits phone, personal email, and a downloadable resume PDF.
+## Release and domain setup
 
-## Run locally
+This repository publishes from the `main` branch root. Review the expanded site before deploying. The local `CNAME` file identifies `kurtcannon.com` for GitHub Pages. Confirm the custom domain in the repository's Pages settings after deployment.
 
-From the repository directory, run:
+1. Verify domain ownership in GitHub Pages if it has not already been verified.
+2. Review existing Cloudflare DNS records and preserve mail and other unrelated records. Point apex A records to the GitHub Pages addresses listed in the official documentation. Optional AAAA records are also documented there. Start with DNS only while GitHub provisions its certificate.
+3. If using `www`, add a CNAME to `kurtcannon4.github.io` and confirm the intended redirect.
+4. Wait for GitHub Pages to report the DNS check and certificate ready, then enable Enforce HTTPS. Verify the apex, direct page URLs, redirects and mobile navigation over HTTPS.
 
-```sh
-python3 -m http.server 8000
-```
+Official guidance https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
 
-Then open http://localhost:8000.
+## Content awaiting approval
 
-## Verification and domain
-
-The site was published to GitHub Pages on December 15, 2026. The live landing page and both project case-study pages were confirmed available. Further manual cross-browser and assistive-technology checks remain pending.
-
-The custom domain `kurtcannon.com` is not connected. DNS will be configured after the transfer is verified and Kurt approves that separate change.
+Service prices, package scope, a possible free introductory consultation and any Calendly integration remain unapproved. Add verified TestGorilla and OpenAI Academy credentials when their titles and evidence are available. Contact currently uses the public LinkedIn and GitHub profiles. No private contact details or booking integrations are included.
